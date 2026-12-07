@@ -1,3 +1,22 @@
+/* The same finish colors the dispensed capsule, the full-size shell and its swatch. */
+:where(.capsule-shop, .capsule-color-key li) {
+  --ink: #402536;
+  --gem: #db658f;
+  --light: #ffb6ca;
+  --sky: color-mix(in srgb, var(--gem) 48%, var(--ink));
+  --capsule-finish: radial-gradient(circle at 32% 25%, #fffaf3, var(--light) 21%, var(--gem) 55%, var(--sky) 92%);
+}
+:where(.capsule-shop, .capsule-color-key li)[data-series="normal"] { --ink: #263542; --gem: #cad1d5; --light: #fffff6; }
+:where(.capsule-shop, .capsule-color-key li)[data-series="bonbon-drop"] { --ink: #541633; --gem: #f04687; --light: #ffaccb; }
+:where(.capsule-shop, .capsule-color-key li)[data-series="marshmallow"] { --ink: #10433c; --gem: #4dc9a0; --light: #b6ffe0; }
+:where(.capsule-shop, .capsule-color-key li)[data-series="shaka-shaka"] { --ink: #37215c; --gem: #9958df; --light: #e3b6ff; }
+:where(.capsule-shop, .capsule-color-key li)[data-series="water-seal"] { --ink: #123953; --gem: #269edb; --light: #a5ecff; }
+:where(.capsule-shop, .capsule-color-key li)[data-series="oshiri"] { --ink: #572b25; --gem: #fa7649; --light: #ffc3a2; }
+:where(.capsule-shop, .capsule-color-key li)[data-series="special"] { --ink: #4c3413; --gem: #f2b72f; --light: #ffed9a; }
+:where(.capsule-shop, .capsule-color-key li)[data-series="ultimate"] {
+  --ink: #362451; --gem: #bc87ee; --light: #ffdaff;
+  --capsule-finish: linear-gradient(135deg, #ff8bb9 8%, #ffbf89 24%, #fff39b 37%, #81e1bc 50%, #77cfff 64%, #af9df9 79%, #ec98d9 94%);
+}
 .capsule-shop {
   min-height: 100svh;
   color: #382b46;
@@ -64,41 +83,136 @@
 .capsule-receipt, .capsule-actions { display: grid; gap: .45rem; justify-items: center; text-align: center; }
 .capsule-receipt h2 { font-size: clamp(1.3rem, 6vw, 1.8rem); font-weight: 900; line-height: 1.35; }
 .capsule-receipt .capsule-cta { margin-top: .65rem; min-width: 10rem; }
-.capsule-series { color: #754459; font-size: .76rem; font-weight: 800; }
+.capsule-series { font-size: .8rem; font-weight: 800; }
+.capsule-color-key { margin-block: .75rem .2rem; color: #543448; font-size: .84rem; }
+.capsule-color-key summary { width: fit-content; padding: .65rem .25rem; cursor: pointer; font-weight: 750; }
+.capsule-color-key summary:focus-visible { outline: 3px solid #544185; outline-offset: 2px; border-radius: .4rem; }
+.capsule-color-key ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .55rem; margin: .15rem 0 .75rem; }
+.capsule-color-key li { display: flex; align-items: center; gap: .5rem; line-height: 1.4; font-weight: 750; }
+.capsule-color-key small { display: block; font-size: .72rem; font-weight: 500; }
+.capsule-swatch {
+  display: inline-block; flex: none; width: 1.4rem; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid var(--sky);
+  background: linear-gradient(158deg, transparent 47%, #ffffffce 48% 51%, transparent 52%), var(--capsule-finish);
+  box-shadow: inset 0 -.1rem .14rem #28213b42;
+}
 .capsule-picks { padding: 1.2rem .15rem 0; }
 .capsule-picks h2 { margin-bottom: .7rem; font-size: 1rem; font-weight: 850; }
 .capsule-picks ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; list-style: none; }
 .capsule-picks li { display: grid; align-content: start; justify-items: center; gap: .25rem; text-align: center; background: #fffdfa; border: 1px solid #ead6d6; border-radius: .9rem; padding: .5rem .3rem .65rem; font-size: .75rem; font-weight: 750; line-height: 1.4; }
 .capsule-picks img { width: 100%; height: clamp(4rem, 18vw, 6rem); object-fit: contain; }
-.capsule-stage { --shell: #ea8da7; position: relative; width: min(100%, 17rem); height: 12.5rem; display: grid; place-items: center; isolation: isolate; }
-.capsule-stage[data-series='water-seal'] { --shell: #7ac8d8; }
-.capsule-stage[data-series='bonbon-drop'], .capsule-stage[data-series='marshmallow'] { --shell: #af98d7; }
-.capsule-stage[data-series='special'], .capsule-stage[data-series='oshiri'], .capsule-stage[data-series='ultimate'] { --shell: #e8b255; }
-.capsule-stage__halo { position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: radial-gradient(ellipse, #fffdf5 10%, #fff7ceaa 45%, transparent 71%); }
-.capsule-shell { position: absolute; width: 6.75rem; height: 6.75rem; }
-.capsule-shell__top, .capsule-shell__base { position: absolute; width: 100%; height: 51%; border: 2px solid #a87786; }
-.capsule-shell__top { top: 0; border-radius: 7rem 7rem .6rem .6rem; background: radial-gradient(ellipse at 34% 26%,#fff 0 5%,transparent 15%), linear-gradient(120deg,#fffef8,#f4e4ef 68%,#dccbd8); }
-.capsule-shell__base { bottom: 0; border-radius: .6rem .6rem 7rem 7rem; background: linear-gradient(130deg,#fff8,transparent 68%),var(--shell); box-shadow: inset 0 .25rem #fffa, inset -.25rem -.35rem .65rem #7a55632f; }
-.capsule-stage--opening .capsule-shell { animation: atelierCapsuleDrop .68s both; }
-.capsule-stage--opening .capsule-shell__top { animation: atelierLidLift .38s .72s both; }
-.capsule-stage--opening .capsule-shell__base { animation: atelierBaseDip .38s .72s both; }
-.capsule-stage--result .capsule-shell { display: none; }
-.capsule-stage__prize { width: 10.5rem; height: 10.5rem; object-fit: contain; filter: drop-shadow(0 .3rem .25rem #7b54652b); animation: atelierPrizeRise .55s both; }
-.capsule-stage__spark { position: absolute; top: 50%; left: 50%; width: .46rem; height: .7rem; background: var(--shell); border-radius: 70% 10%; opacity: 0; animation: atelierPetal .7s ease-out both; }
-.capsule-stage__spark:nth-of-type(3n) { background: #c3b36b; }
-@keyframes atelierCapsuleDrop {
-  0% { transform: translateY(-3.4rem) rotate(-16deg); opacity: .3; }
-  45% { transform: translateY(.62rem) rotate(7deg); opacity: 1; }
-  72% { transform: translateY(-.3rem) rotate(-4deg); }
-  100% { transform: none; }
+
+/* The brass-and-rose machine sits on a lit carousel plinth. */
+.capsule-carousel {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  width: min(100%, 20rem); height: 15rem;
+  background: radial-gradient(ellipse closest-side, #fffce6 35%, #ffd8a966 78%, transparent);
 }
-@keyframes atelierLidLift { to { transform: translate(-.55rem,-2.2rem) rotate(-18deg); opacity: 0; } }
-@keyframes atelierBaseDip { to { transform: translate(.28rem,1rem) rotate(9deg); opacity: 0; } }
-@keyframes atelierPrizeRise { from { transform: translateY(.95rem) scale(.82); opacity: 0; } 72% { transform: translateY(-.12rem) scale(1.035); } to { opacity: 1; transform: none; } }
-@keyframes atelierPetal { 0% { transform: rotate(var(--angle)) translateY(-2.5rem) scale(.4); opacity: 0; } 30% { opacity: .9; } 100% { transform: rotate(var(--angle)) translateY(calc(-1 * var(--distance))) rotate(70deg); opacity: 0; } }
+.capsule-carousel::before {
+  content: ''; position: absolute; bottom: .55rem; width: 84%; height: 2.8rem; border-radius: 50%;
+  background: radial-gradient(ellipse, #ffe6bc 12%, #f8cc95 59%, #ffecbf 61% 67%, #aa7181 69% 71%, #e7ac93 72%);
+  box-shadow: 0 .44rem 0 #af7384, 0 .65rem .5rem #76445940; z-index: -1;
+}
+.machine-crest {
+  position: absolute; left: 50%; top: -.65rem; transform: translateX(-50%) rotate(45deg);
+  display: grid; place-items: center; width: 1.65rem; aspect-ratio: 1; border-radius: 35%;
+  color: #fff0b8; background: linear-gradient(130deg, #a86fab, #764b89 58%, #efacca);
+  border: .14rem solid #f4d391; box-shadow: .1rem .15rem .2rem #5c325953; font-style: normal;
+}
+.capsule-shop[data-scene='machine'] .capsule-desk {
+  background: radial-gradient(ellipse at 50% 65%, #704763, #39243d 62%, #241e32);
+  border-color: #b69a74; box-shadow: inset 0 0 0 .34rem #362b3d, inset 0 0 0 .42rem #c9a277;
+}
+.capsule-shop[data-scene='machine'] .capsule-desk::before {
+  height: .6rem; background: repeating-linear-gradient(100deg, #ad714f 0 .45rem, #f4d599 .5rem .9rem, #68475b 1rem 1.2rem);
+}
+.capsule-carousel--show { width: min(100%, 22rem); height: 17rem; background: radial-gradient(ellipse at 50% 72%, #f1bd9b70, transparent 65%); }
+.capsule-carousel--show .capsule-machine { transform-origin: 50% 92%; margin-top: .9rem; }
+.machine-proscenium {
+  position: absolute; inset: .12rem 2% auto; height: 3.1rem; display: flex; justify-content: space-around;
+  background: radial-gradient(ellipse 65% 140% at 50% 142%, transparent 94%, #e6c17c 96%, #75505e 98%, transparent);
+}
+.machine-proscenium i {
+  width: .48rem; height: .48rem; margin-top: calc(.3rem + var(--arch)); border-radius: 50%;
+  background: #ffedb9; box-shadow: 0 0 .15rem #fff4d0, 0 0 .58rem #ffe098;
+}
+.machine-footlights { position: absolute; inset: 1.2rem 0 1.6rem; z-index: -1; overflow: hidden; }
+.machine-footlights::before, .machine-footlights::after {
+  content: ''; position: absolute; inset: 0; transform-origin: 14% 2%;
+  background: conic-gradient(from 139deg at 14% 2%, transparent, #f5c88655 7deg, #fff4b614 17deg, transparent 23deg);
+  mask-image: linear-gradient(transparent, black 8% 85%, transparent);
+}
+.machine-footlights::after { transform-origin: 86% 2%; background: conic-gradient(from 197deg at 86% 2%, transparent, #ffe5b614 6deg, #f7b5e55c 16deg, transparent 23deg); }
+.capsule-carousel--show .machine-crest { box-shadow: 0 0 .7rem #ffdda2; }
+.capsule-carousel--show .capsule-machine__chute { background: #3b2739; }
+.chute-shutter {
+  position: absolute; inset: -.03rem; display: grid; place-items: center; overflow: hidden;
+  border-radius: inherit; color: #fff0b3; font: normal .98rem/1 Georgia, serif; transform-origin: top;
+  background: repeating-linear-gradient(to bottom, #a36d67 0 .24rem, #704c58 .27rem .34rem);
+  border-bottom: 2px solid #ffcf94;
+}
+.capsule-shop[data-phase='turning'] .capsule-machine__knob { animation: atelierTurn var(--phase-duration) ease-in-out both; }
+.capsule-shop[data-phase='turning'] .capsule-machine__ball { animation: atelierTumble .82s ease-in-out 2 alternate; }
+.capsule-shop[data-phase='turning'] .capsule-machine__ball:nth-child(even) { animation-delay: .2s; animation-direction: alternate-reverse; }
+.capsule-shop[data-phase='turning'] .capsule-machine { animation: machineWindup var(--phase-duration) ease-in-out both; }
+.capsule-shop[data-phase='turning'] .machine-proscenium i { animation: machineLamp .7s calc(var(--lamp) * .16s) ease-out both; }
+.capsule-shop[data-phase='turning'] .machine-footlights::before { animation: machineSweep var(--phase-duration) ease-in-out both; }
+.capsule-shop[data-phase='turning'] .machine-footlights::after { animation: machineSweep var(--phase-duration) ease-in-out reverse both; }
+.capsule-shop[data-phase='dispense'] .machine-crest, .capsule-shop[data-phase='dispense'] .capsule-machine__lid {
+  background: var(--capsule-finish); border-color: var(--sky);
+}
+.capsule-shop[data-phase='dispense'] .capsule-machine__chute {
+  border-color: var(--light); box-shadow: inset 0 .45rem var(--ink), 0 0 .8rem var(--gem);
+}
+.capsule-shop[data-phase='dispense'] .chute-shutter { animation: machineShutter .8s ease-in-out both; }
+.capsule-shop[data-phase='dispense'] .capsule-machine__chute::after {
+  content: ''; position: absolute; width: 2rem; aspect-ratio: 1; left: calc(50% - 1rem); top: 0;
+  border-radius: 50%; border: 1px solid var(--sky);
+  background: radial-gradient(at 28% 22%, white, transparent 22%),
+    linear-gradient(155deg, transparent 47%, #fff5cf 48% 51%, transparent 52%), var(--capsule-finish);
+  box-shadow: inset -.1rem -.18rem .22rem #33234455, 0 0 .55rem var(--light);
+  animation: atelierDispense .72s .78s both;
+}
+@keyframes atelierTurn { 0% {transform:rotate(0)} 28% {transform:rotate(170deg)} 42% {transform:rotate(155deg)} 76% {transform:rotate(394deg)} 92%,100% {transform:rotate(360deg)} }
+@keyframes atelierTumble { 0% {transform:none} 44% {transform:translate(.15rem,-1rem) rotate(22deg)} 80% {transform:translate(-.25rem,-.3rem) rotate(-13deg)} 100% {transform:none} }
+@keyframes machineWindup { 0%, 33%, 100% {transform:none} 18% {transform:rotate(-2deg)} 62% {transform:rotate(2deg)} 80% {transform:scale(1.035,.975)} 90% {transform:scale(.99,1.01)} }
+@keyframes machineLamp { from {opacity:.24; transform:scale(.72)} to {opacity:1; transform:none} }
+@keyframes machineSweep { from {transform:rotate(-12deg)} to {transform:rotate(8deg)} }
+@keyframes machineShutter { 0%, 13% {transform:none} 40% {transform:scaleY(.74)} 57% {transform:scaleY(.74)} to {transform:scaleY(.09)} }
+@keyframes atelierDispense {
+  from {transform:translateY(-.4rem) scale(.25); opacity:0}
+  18% {opacity:1} 56% {transform:translate(-.25rem,2.8rem) rotate(38deg) scale(1.08,.94)}
+  78% {transform:translate(-.5rem,2.17rem) rotate(56deg) scale(.98,1.03)}
+  to {transform:translate(-.7rem,2.7rem) rotate(70deg); opacity:1}
+}
+.capsule-shop[data-scene='theater'] .capsule-desk {
+  background: radial-gradient(ellipse at 50% 30%, var(--sky), var(--ink) 58%, #261e37);
+  border-color: #b69a74; box-shadow: inset 0 0 0 .3rem #393044, inset 0 0 0 .38rem #b49470;
+}
+.capsule-shop[data-scene='theater'] .capsule-desk::before {
+  height: 1px; inset: .78rem 15% auto; background: linear-gradient(90deg,transparent,#dfca9b,transparent);
+}
+.capsule-shop .capsule-actions p,
+.capsule-shop .capsule-receipt { color: #fff6e4; }
+.capsule-shop .capsule-actions .capsule-secondary,
+.capsule-shop .capsule-receipt .capsule-secondary, .capsule-receipt .capsule-message { color: #f2e2ed; }
+.capsule-receipt .capsule-series {
+  display: inline-flex; align-items: center; gap: .42rem; padding: .25rem .72rem .25rem .3rem;
+  border: 1px solid var(--gem); border-radius: 2rem; background: var(--ink); color: var(--light); letter-spacing: .07em;
+}
+.capsule-receipt .capsule-cta:not(:disabled) { background: #ffdfa7; color: #4f344a; border-color: #ffe9c0; box-shadow: 0 .2rem #b99578; }
+.capsule-shop[data-phase='charge'][data-tier='ultimate'] .capsule-desk { background: radial-gradient(ellipse at 40% 32%, #443b72, #181c3b 75%); }
 @media (prefers-reduced-motion: reduce) {
   .capsule-shop *, .capsule-shop *::before, .capsule-shop *::after { animation: none !important; transition: none !important; }
-  .capsule-stage__spark { display: none; }
 }
-.capsule-stage[data-skip-motion='true'] .capsule-stage__prize { animation: none; }
-.capsule-stage[data-skip-motion='true'] .capsule-stage__spark { display: none; }
+
+/* Draw the whole screen into the same night sky as the open capsule. */
+.capsule-shop[data-scene='theater'] {
+  background-color: #251d39;
+  background-image: radial-gradient(1.5px 1.5px at 13px 25px, #fae1a078 95%,transparent),
+    radial-gradient(1px 1px at 52px 12px, #e4dafa67 95%,transparent),
+    radial-gradient(ellipse at 50% 28%, var(--sky) 0, transparent 63%),
+    linear-gradient(135deg,#32293d,#24213e 62%,#3d2c45);
+  background-size: 88px 73px, 127px 101px, cover, cover;
+}
+.capsule-shop[data-scene='theater'] .capsule-nav h1 { color: #ffefd8; }

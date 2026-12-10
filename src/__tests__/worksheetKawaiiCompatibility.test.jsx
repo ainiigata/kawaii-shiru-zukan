@@ -48,6 +48,6 @@ it('かわいいシール帳の既存データを保ったまま、100問けい�
   unmount();
   render(<App />);
   expect(screen.getByText('68/68')).toBeTruthy();
-  expect(screen.getByText('1225')).toBeTruthy();
+  expect(screen.getByText('1,225')).toBeTruthy();
   expect(JSON.parse(localStorage.getItem(saveKey))).toMatchObject({ ...olderSave, coins: 1225 });
 });
